@@ -3,108 +3,119 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Учись | Русский, История и Математика</title>
+    <title>Учись | Русский, История, Математика и Литература</title>
     <style>
         :root {
             --bg: #0f0f13;
-            --card: #1a1a22;
+            --card: rgba(26, 26, 34, 0.58);
             --text: #eaeaf0;
             --muted: #9a9aab;
             --accent: #7c5cff;
             --accent2: #00d4aa;
-            --border: #2a2a35;
+            --border: rgba(255, 255, 255, 0.14);
             --danger: #ff5c7a;
             --gold: #ffd166;
             --mod: #ff2d55;
-            --input-bg: #0f0f13;
-        }
-
-        body.light {
-            --bg: #e9e9f2;
-            --card: #f7f7fb;
-            --text: #1a1a22;
-            --muted: #5a5a6b;
-            --border: #c9c9d8;
-            --input-bg: #ffffff;
-            --danger: #d93654;
-            --gold: #c98a12;
+            --input-bg: rgba(15, 15, 19, 0.5);
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; min-height: 100vh; transition: background 0.3s, color 0.3s; }
-        header { text-align: center; padding: 25px 20px 10px; background: radial-gradient(circle at top, #1f1b3a 0%, transparent 60%); }
-        body.light header { background: radial-gradient(circle at top, #d8d4f0 0%, transparent 60%); }
-        h1 { font-size: clamp(24px, 5vw, 40px); background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: #0f0f13;
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            transition: background 0.3s, color 0.3s;
+            background-image:
+                radial-gradient(circle at 15% 10%, rgba(124, 92, 255, 0.35), transparent 40%),
+                radial-gradient(circle at 85% 20%, rgba(0, 212, 170, 0.30), transparent 45%),
+                radial-gradient(circle at 50% 90%, rgba(255, 92, 122, 0.25), transparent 45%);
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+
+        /* --- LIQUID GLASS с преломлением --- */
+        .glass, .card, .panel, .modal-content, .locked-box, .custom-alert-box, .quiz-topic-card, .quiz-question, .quiz-result {
+            background: var(--card);
+            backdrop-filter: blur(30px) saturate(220%) url(#liquid-refract);
+            -webkit-backdrop-filter: blur(30px) saturate(220%);
+            border: 1px solid var(--border);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.35),
+                inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+                inset 0 0 24px rgba(255, 255, 255, 0.05),
+                0 12px 48px rgba(0, 0, 0, 0.45);
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s, border-color 0.25s;
+        }
+
+        .card:hover, .quiz-topic-card:hover {
+            transform: translateY(-6px) scale(1.015);
+            border-color: rgba(124, 92, 255, 0.6);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.45),
+                inset 0 -1px 0 rgba(255, 255, 255, 0.10),
+                0 18px 60px rgba(124, 92, 255, 0.35),
+                0 0 32px rgba(0, 212, 170, 0.25);
+        }
+
+        header { text-align: center; padding: 25px 20px 10px; background: transparent; }
+        h1 { font-size: clamp(24px, 5vw, 40px); background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 20px rgba(124,92,255,0.45)); }
         .subtitle { color: var(--muted); font-size: 13px; }
 
         .cabinet-bar { display: flex; justify-content: center; gap: 8px; margin: 12px auto 6px; flex-wrap: wrap; align-items: center; }
-        .cabinet-bar input { padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: var(--text); outline: none; width: 150px; }
-        .cabinet-bar button { padding: 8px 12px; border-radius: 10px; border: none; background: var(--accent); color: white; font-weight: 600; cursor: pointer; font-size: 13px; }
-        .cabinet-bar button.secondary { background: var(--card); border: 1px solid var(--border); color: var(--text); }
+        .cabinet-bar input { padding: 8px 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--input-bg); color: var(--text); outline: none; width: 150px; backdrop-filter: blur(10px); transition: border-color 0.2s, box-shadow 0.2s; }
+        .cabinet-bar input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(124,92,255,0.25); }
+        .cabinet-bar button { padding: 8px 12px; border-radius: 12px; border: 1px solid var(--border); background: linear-gradient(90deg, var(--accent), var(--accent2)); color: white; font-weight: 600; cursor: pointer; font-size: 13px; box-shadow: 0 4px 14px rgba(124, 92, 255, 0.35); transition: transform 0.15s, box-shadow 0.2s; }
+        .cabinet-bar button:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(124, 92, 255, 0.5); }
+        .cabinet-bar button:active { transform: scale(0.96); }
+        .cabinet-bar button.secondary { background: var(--card); backdrop-filter: blur(12px); color: var(--text); box-shadow: none; }
         .user-badge { padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; background: #2a2a35; }
-        body.light .user-badge { background: #d0d0e0; color: #1a1a22; }
         .user-badge.moderator { background: var(--mod); color: white; animation: pulse 1.8s infinite; }
         @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(255,45,85,0.6); } 50% { box-shadow: 0 0 0 8px rgba(255,45,85,0); } }
 
-        .theme-btn-fixed {
-            position: fixed;
-            top: 16px;
-            left: 16px;
-            z-index: 9999;
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            border: 1px solid var(--border);
-            background: var(--card);
-            color: var(--text);
-            font-size: 20px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
-            transition: background 0.3s, border-color 0.3s;
-        }
-        .theme-btn-fixed:hover { border-color: var(--accent); }
-
         .nav { display: flex; justify-content: center; gap: 8px; margin: 12px auto; flex-wrap: wrap; }
-        .nav-btn { background: var(--card); border: 1px solid var(--border); color: var(--text); padding: 8px 16px; border-radius: 30px; cursor: pointer; font-size: 13px; }
-        .nav-btn.active { background: var(--accent); border-color: var(--accent); color: white; }
+        .nav-btn { background: var(--card); backdrop-filter: blur(14px); border: 1px solid var(--border); color: var(--text); padding: 8px 16px; border-radius: 30px; cursor: pointer; font-size: 13px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.15); transition: transform 0.15s, border-color 0.2s; }
+        .nav-btn:hover { border-color: var(--accent); transform: translateY(-2px); }
+        .nav-btn:active { transform: scale(0.95); }
+        .nav-btn.active { background: linear-gradient(90deg, var(--accent), var(--accent2)); border-color: transparent; color: white; }
 
         .container { max-width: 1100px; margin: 0 auto; padding: 10px 20px; }
         .filters { display: flex; justify-content: center; gap: 10px; margin: 14px 0; flex-wrap: wrap; }
-        .filter-btn { background: var(--card); border: 1px solid var(--border); color: var(--text); padding: 8px 18px; border-radius: 30px; cursor: pointer; font-size: 13px; }
-        .filter-btn.active { background: var(--accent); border-color: var(--accent); color: white; }
+        .filter-btn { background: var(--card); backdrop-filter: blur(14px); border: 1px solid var(--border); color: var(--text); padding: 8px 18px; border-radius: 30px; cursor: pointer; font-size: 13px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.15); transition: transform 0.15s, border-color 0.2s; }
+        .filter-btn:hover { border-color: var(--accent); transform: translateY(-2px); }
+        .filter-btn.active { background: linear-gradient(90deg, var(--accent), var(--accent2)); border-color: transparent; color: white; }
 
         .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; padding-bottom: 40px; }
-        .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 8px; transition: background 0.3s, border-color 0.3s, transform 0.3s; }
-        .card:hover { transform: translateY(-4px); border-color: var(--accent); }
-        body.light .card { box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08); }
+        .card { border-radius: 22px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
         .tag { font-size: 11px; padding: 3px 10px; border-radius: 20px; width: fit-content; font-weight: 600; }
         .tag.rus { background: #2a1f4a; color: #b79cff; }
         .tag.hist { background: #1f3a2f; color: #7cffb2; }
         .tag.math { background: #4a2f1f; color: #ffc078; }
-        body.light .tag.rus { background: #e8dcff; color: #5b3fc4; }
-        body.light .tag.hist { background: #d4f7e3; color: #1a7a4a; }
-        body.light .tag.math { background: #ffe8cc; color: #b5651a; }
+        .tag.lit { background: #2f1f4a; color: #ff9f43; }
         .card h3 { font-size: 16px; }
         .card p { color: var(--muted); font-size: 13px; flex-grow: 1; }
         .price-row { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; gap: 8px; }
         .price { font-size: 17px; font-weight: 700; color: var(--accent2); }
-        .action-btn { background: linear-gradient(90deg, var(--accent), var(--accent2)); border: none; color: white; padding: 8px 12px; border-radius: 12px; cursor: pointer; font-weight: 600; font-size: 12px; }
+        .action-btn { background: linear-gradient(90deg, var(--accent), var(--accent2)); border: none; color: white; padding: 8px 12px; border-radius: 12px; cursor: pointer; font-weight: 600; font-size: 12px; transition: transform 0.15s, box-shadow 0.2s; }
+        .action-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(124,92,255,0.45); }
+        .action-btn:active { transform: scale(0.94); }
         .action-btn.unlocked { background: var(--accent2); color: #0f0f13; }
 
-        .panel { display: none; max-width: 1100px; margin: 0 auto 40px; padding: 20px; background: var(--card); border: 1px solid var(--border); border-radius: 18px; }
+        .panel { display: none; max-width: 1100px; margin: 0 auto 40px; padding: 20px; border-radius: 22px; }
         .panel.active { display: block; }
         .gift-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
-        .gift-row select, .gift-row input { padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--input-bg); color: var(--text); }
-        .gift-row button { padding: 8px 14px; border-radius: 10px; border: none; background: var(--gold); color: #0f0f13; font-weight: 700; cursor: pointer; }
+        .gift-row select, .gift-row input { padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--input-bg); color: var(--text); backdrop-filter: blur(10px); }
+        .gift-row button { padding: 8px 14px; border-radius: 10px; border: none; background: var(--gold); color: #0f0f13; font-weight: 700; cursor: pointer; transition: transform 0.15s; }
+        .gift-row button:hover { transform: translateY(-2px); }
         .gift-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
-        .gift-list li { background: var(--input-bg); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; font-size: 13px; }
+        .gift-list li { background: var(--input-bg); backdrop-filter: blur(10px); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; font-size: 13px; }
 
-        .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 1000; align-items: center; justify-content: center; padding: 20px; }
-        .modal.active { display: flex; }
-        .modal-content { background: var(--card); border: 1px solid var(--border); border-radius: 18px; max-width: 500px; width: 100%; padding: 24px; position: relative; }
+        .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); backdrop-filter: blur(6px); z-index: 1000; align-items: center; justify-content: center; padding: 20px; }
+        .modal.active { display: flex; animation: fadeIn 0.25s ease; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .modal-content { border-radius: 22px; max-width: 500px; width: 100%; padding: 24px; position: relative; animation: popIn 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+        @keyframes popIn { from { transform: scale(0.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }
         .modal-close { position: absolute; top: 12px; right: 16px; background: none; border: none; color: var(--muted); font-size: 24px; cursor: pointer; }
         .modal h2 { font-size: 20px; margin-bottom: 12px; color: var(--accent2); }
         .modal-body { font-size: 14px; line-height: 1.7; }
@@ -117,166 +128,101 @@
         .form-group input { padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--input-bg); color: var(--text); outline: none; font-size: 14px; }
         .form-group input:focus { border-color: var(--accent); }
         .form-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 10px; }
-        .form-actions button { padding: 9px 16px; border-radius: 10px; border: none; font-weight: 600; cursor: pointer; font-size: 13px; }
+        .form-actions button { padding: 9px 16px; border-radius: 10px; border: none; font-weight: 600; cursor: pointer; font-size: 13px; transition: transform 0.15s; }
+        .form-actions button:hover { transform: translateY(-2px); }
         .form-actions .btn-create { background: var(--accent2); color: #0f0f13; }
         .form-actions .btn-cancel { background: var(--card); border: 1px solid var(--border); color: var(--text); }
 
-        .logout-btn {
-            display: block;
-            margin: 20px auto 0;
-            padding: 10px 24px;
-            border-radius: 12px;
-            border: none;
-            background: var(--danger);
-            color: white;
-            font-weight: 700;
-            cursor: pointer;
-            font-size: 14px;
-        }
+        .logout-btn { display: block; margin: 20px auto 0; padding: 10px 24px; border-radius: 12px; border: none; background: var(--danger); color: white; font-weight: 700; cursor: pointer; font-size: 14px; transition: transform 0.15s; }
+        .logout-btn:hover { transform: translateY(-2px); }
 
         footer { text-align: center; padding: 18px; color: var(--muted); font-size: 12px; border-top: 1px solid var(--border); }
 
         .quiz-wrap { display: flex; flex-direction: column; gap: 16px; }
         .quiz-topic-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
-        .quiz-topic-card { background: var(--input-bg); border: 1px solid var(--border); border-radius: 16px; padding: 16px; cursor: pointer; transition: 0.25s; display: flex; flex-direction: column; gap: 6px; }
-        .quiz-topic-card:hover { border-color: var(--accent2); transform: translateY(-3px); }
+        .quiz-topic-card { border-radius: 16px; padding: 16px; cursor: pointer; display: flex; flex-direction: column; gap: 6px; }
         .quiz-topic-card h3 { font-size: 16px; }
         .quiz-topic-card p { color: var(--muted); font-size: 13px; }
-        .quiz-question { background: var(--input-bg); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
+        .quiz-question { border-radius: 14px; padding: 14px; margin-bottom: 10px; }
         .quiz-question p.qtext { font-weight: 600; margin-bottom: 10px; }
         .quiz-options { display: flex; flex-direction: column; gap: 8px; }
-        .quiz-option { display: flex; align-items: center; gap: 8px; background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; cursor: pointer; font-size: 14px; }
-        .quiz-option:hover { border-color: var(--accent); }
+        .quiz-option { display: flex; align-items: center; gap: 8px; background: var(--card); backdrop-filter: blur(10px); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; cursor: pointer; font-size: 14px; transition: border-color 0.2s, transform 0.15s; }
+        .quiz-option:hover { border-color: var(--accent); transform: translateX(4px); }
         .quiz-option input { accent-color: var(--accent2); }
-        .quiz-result { background: var(--input-bg); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+        .quiz-result { border-radius: 14px; padding: 16px; }
         .quiz-grade { font-size: 28px; font-weight: 800; margin: 8px 0; }
         .quiz-grade.g2 { color: var(--danger); }
         .quiz-grade.g3 { color: var(--gold); }
         .quiz-grade.g4 { color: var(--accent2); }
         .quiz-grade.g5 { color: #3ddc97; }
         .quiz-mistake { background: #2a1f1f; border: 1px solid var(--danger); border-radius: 10px; padding: 10px 12px; margin-top: 8px; font-size: 13px; }
-        body.light .quiz-mistake { background: #ffe8ec; }
         .quiz-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
-        .quiz-actions button { padding: 9px 16px; border-radius: 10px; border: none; font-weight: 600; cursor: pointer; font-size: 13px; }
+        .quiz-actions button { padding: 9px 16px; border-radius: 10px; border: none; font-weight: 600; cursor: pointer; font-size: 13px; transition: transform 0.15s; }
+        .quiz-actions button:hover { transform: translateY(-2px); }
         .quiz-actions .btn-main { background: var(--accent2); color: #0f0f13; }
         .quiz-actions .btn-back { background: var(--card); border: 1px solid var(--border); color: var(--text); }
 
-        .locked-overlay {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: var(--bg);
-            z-index: 2000;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
+        .locked-overlay { display: none; position: fixed; inset: 0; background: #0f0f13; backdrop-filter: blur(10px); z-index: 2000; align-items: center; justify-content: center; padding: 20px; }
         .locked-overlay.active { display: flex; }
-        .locked-box {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            padding: 28px 24px;
-            max-width: 420px;
-            width: 100%;
-            text-align: center;
-        }
+        .locked-box { border-radius: 24px; padding: 28px 24px; max-width: 420px; width: 100%; text-align: center; }
         .locked-box h2 { margin-bottom: 8px; color: var(--accent2); }
         .locked-box p { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
-        .locked-box input {
-            width: 100%;
-            padding: 10px 12px;
-            border-radius: 10px;
-            border: 1px solid var(--border);
-            background: var(--input-bg);
-            color: var(--text);
-            margin-bottom: 10px;
-            outline: none;
-        }
+        .locked-box input { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--input-bg); color: var(--text); margin-bottom: 10px; outline: none; }
         .locked-box input:focus { border-color: var(--accent); }
         .locked-box .row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 6px; }
-        .locked-box button {
-            padding: 9px 16px;
-            border-radius: 10px;
-            border: none;
-            font-weight: 600;
-            cursor: pointer;
-            font-size: 13px;
-        }
+        .locked-box button { padding: 9px 16px; border-radius: 10px; border: none; font-weight: 600; cursor: pointer; font-size: 13px; transition: transform 0.15s; }
+        .locked-box button:hover { transform: translateY(-2px); }
         .locked-box .btn-main { background: var(--accent); color: white; }
         .locked-box .btn-secondary { background: var(--card); border: 1px solid var(--border); color: var(--text); }
         body.locked .app { display: none; }
         #registerModal { z-index: 3000 !important; }
         #projectModal { z-index: 3000 !important; }
 
-        body.light .nav-btn,
-        body.light .filter-btn,
-        body.light .cabinet-bar button.secondary {
-            background: #ffffff;
-            border-color: #b8b8cc;
-        }
-        body.light .quiz-topic-card,
-        body.light .quiz-question,
-        body.light .quiz-result,
-        body.light .gift-list li {
-            background: #ffffff;
-            border-color: #c9c9d8;
-        }
-        body.light .modal-content,
-        body.light .panel,
-        body.light .locked-box,
-        body.light .custom-alert-box {
-            background: #f7f7fb;
-            border-color: #c9c9d8;
-        }
-
-        .custom-alert {
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.7);
-            z-index: 5000;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
+        .custom-alert { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(6px); z-index: 5000; display: none; align-items: center; justify-content: center; padding: 20px; }
         .custom-alert.active { display: flex; }
-        .custom-alert-box {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 18px;
-            padding: 22px 24px;
-            max-width: 360px;
-            width: 100%;
-            text-align: center;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
-            animation: alertPop 0.2s ease;
+        .custom-alert-box { border-radius: 20px; padding: 22px 24px; max-width: 360px; width: 100%; text-align: center; animation: alertPop 0.25s ease; }
+        @keyframes alertPop { from { transform: scale(0.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        .custom-alert-box p { font-size: 15px; line-height: 1.5; margin-bottom: 16px; color: var(--text); }
+        .custom-alert-box button { background: var(--accent2); color: #0f0f13; border: none; padding: 9px 24px; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 14px; }
+
+        /* --- АНИМАЦИЯ ПРИ КЛИКЕ --- */
+        .ripple {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(124,92,255,0.6), transparent 70%);
+            transform: translate(-50%, -50%) scale(0);
+            animation: rippleAnim 0.6s ease-out forwards;
+            pointer-events: none;
+            z-index: 99999;
         }
-        @keyframes alertPop {
-            from { transform: scale(0.92); opacity: 0; }
-            to { transform: scale(1); opacity: 1; }
+        @keyframes rippleAnim {
+            to { transform: translate(-50%, -50%) scale(4); opacity: 0; }
         }
-        .custom-alert-box p {
-            font-size: 15px;
-            line-height: 1.5;
-            margin-bottom: 16px;
-            color: var(--text);
+        .click-particle {
+            position: fixed;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 99999;
+            animation: particleAnim 0.7s ease-out forwards;
         }
-        .custom-alert-box button {
-            background: var(--accent2);
-            color: #0f0f13;
-            border: none;
-            padding: 9px 24px;
-            border-radius: 10px;
-            font-weight: 700;
-            cursor: pointer;
-            font-size: 14px;
+        @keyframes particleAnim {
+            to { transform: translate(var(--dx), var(--dy)) scale(0); opacity: 0; }
         }
     </style>
 </head>
 <body class="locked">
 
-<button class="theme-btn-fixed" id="themeBtn" onclick="toggleTheme()" title="Переключить тему">🌙</button>
+<!-- SVG-фильтр для преломления Liquid Glass -->
+<svg width="0" height="0" style="position:absolute;">
+    <filter id="liquid-refract" x="-20%" y="-20%" width="140%" height="140%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="7" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="18" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+</svg>
 
 <div class="locked-overlay active" id="lockedOverlay">
     <div class="locked-box">
@@ -294,7 +240,7 @@
 <div class="app" id="app">
     <header>
         <h1>Учись</h1>
-        <p class="subtitle">Русский язык, История и Математика — учебные работы</p>
+        <p class="subtitle">Русский язык, История, Математика и Литература — учебные работы</p>
 
         <div class="cabinet-bar">
             <input type="text" id="loginInput" placeholder="Логин...">
@@ -319,6 +265,7 @@
                 <button class="filter-btn" onclick="filter('rus', event)">Русский язык</button>
                 <button class="filter-btn" onclick="filter('hist', event)">История</button>
                 <button class="filter-btn" onclick="filter('math', event)">Математика</button>
+                <button class="filter-btn" onclick="filter('lit', event)">Литература</button>
             </div>
             <div class="grid" id="grid"></div>
         </div>
@@ -346,7 +293,7 @@
         </div>
     </div>
 
-    <footer>© 2026 Учись | Русский, История и Математика</footer>
+    <footer>© 2026 Учись | Русский, История, Математика и Литература</footer>
 </div>
 
 <div class="modal" id="projectModal">
@@ -361,18 +308,9 @@
     <div class="modal-content">
         <button class="modal-close" onclick="closeRegisterModal()">×</button>
         <h2>Создать аккаунт</h2>
-        <div class="form-group">
-            <label>Аккаунт (логин)</label>
-            <input type="text" id="regNick" placeholder="Придумай логин...">
-        </div>
-        <div class="form-group">
-            <label>Пароль</label>
-            <input type="password" id="regPassword" placeholder="Придумай пароль...">
-        </div>
-        <div class="form-group">
-            <label>Повтори пароль</label>
-            <input type="password" id="regPassword2" placeholder="Повтори пароль...">
-        </div>
+        <div class="form-group"><label>Аккаунт (логин)</label><input type="text" id="regNick" placeholder="Придумай логин..."></div>
+        <div class="form-group"><label>Пароль</label><input type="password" id="regPassword" placeholder="Придумай пароль..."></div>
+        <div class="form-group"><label>Повтори пароль</label><input type="password" id="regPassword2" placeholder="Повтори пароль..."></div>
         <div class="form-actions">
             <button class="btn-cancel" onclick="closeRegisterModal()">Отмена</button>
             <button class="btn-create" onclick="submitRegister()">Создать</button>
@@ -392,10 +330,9 @@
 </audio>
 
 <div id="musicWrap" style="position:fixed; top:16px; right:16px; z-index:9999; display:flex; flex-direction:column; align-items:flex-end; gap:8px;">
-    <button id="musicToggle" onclick="toggleMusic()" style="width:40px; height:40px; border-radius:50%; border:none; background:#7c5cff; color:#fff; font-size:18px; cursor:pointer; display:flex; align-items:center; justify-content:center; font-weight:700; box-shadow:0 4px 12px rgba(0,0,0,0.3);">🔊</button>
-    <div id="musicSliderWrap" style="display:none; flex-direction:column; align-items:center; gap:8px; background:var(--card); border:1px solid var(--border); border-radius:16px; padding:10px 8px; backdrop-filter:blur(10px); box-shadow:0 4px 16px rgba(0,0,0,0.25);">
-        <input id="musicVolume" type="range" min="0" max="1" step="0.01" value="0.3" oninput="setMusicVolume(this.value)"
-               style="writing-mode:vertical-lr; direction:rtl; width:26px; height:90px; accent-color:#00d4aa; cursor:pointer;">
+    <button id="musicToggle" onclick="toggleMusic()" style="width:40px; height:40px; border-radius:50%; border:1px solid rgba(255,255,255,0.2); background:var(--card); backdrop-filter:blur(18px) saturate(180%); color:var(--text); font-size:18px; cursor:pointer; display:flex; align-items:center; justify-content:center; font-weight:700; box-shadow:inset 0 1px 0 rgba(255,255,255,0.25), 0 4px 12px rgba(0,0,0,0.3); transition:transform 0.2s;">🔊</button>
+    <div id="musicSliderWrap" style="display:none; flex-direction:column; align-items:center; gap:8px; background:var(--card); backdrop-filter:blur(18px) saturate(180%); border:1px solid var(--border); border-radius:16px; padding:10px 8px; box-shadow:inset 0 1px 0 rgba(255,255,255,0.2), 0 4px 16px rgba(0,0,0,0.25);">
+        <input id="musicVolume" type="range" min="0" max="1" step="0.01" value="0.3" oninput="setMusicVolume(this.value)" style="writing-mode:vertical-lr; direction:rtl; width:26px; height:90px; accent-color:#00d4aa; cursor:pointer;">
     </div>
 </div>
 
@@ -410,6 +347,15 @@
         { id: 4, cat: 'hist', title: 'Древняя Персия', desc: 'Расположение, цари, культура, еда, мечи и достопримечательности.', content: `<h4>🏛️ Древняя Персия</h4><p><b>Расположение:</b> от Инда до Эгейского моря.</p><p><b>Царь:</b> Дарий I.</p><p><b>Еда:</b> хлеб, мясо, финики, инжир.</p><p><b>Мечи:</b> акинак и копис.</p>` },
         { id: 5, cat: 'hist', title: 'Ассирийская держава', desc: 'Хронология, завоевания, падение Ниневии.', content: `<h4>🏛️ Ассирийская держава</h4><ul><li>3-е тыс. до н.э. — Ашшур.</li><li>~1350 г. до н.э. — походы.</li><li>745–727 гг. до н.э. — Тиглатпаласар III.</li><li>668–627 гг. до н.э. — Ашшурбанапал.</li><li>612 г. до н.э. — падение Ниневии.</li></ul>` },
         { id: 6, cat: 'hist', title: 'Открытия древних индийцев', desc: 'Цифры и нуль, шахматы, медицина, йога, математика.', content: `<h4>🏛️ Открытия древних индийцев</h4><ul><li>Цифры и нуль.</li><li>Шахматы.</li><li>Медицина.</li><li>Йога.</li><li>Отрицательные числа.</li></ul>` },
+        { id: 13, cat: 'hist', title: 'Древний Китай', desc: 'Где находился, когда создался, распался, особенности и открытия.', content: `<h4>🏛️ Древний Китай</h4><p><b>Где находился:</b> в долинах рек Хуанхэ и Янцзы (Восточная Азия).</p><p><b>Когда создался:</b> около 1700 г. до н. э. — государство Шан (Инь).</p><p><b>Когда распался:</b> в III в. до н. э. распался на отдельные царства, затем в 221 г. до н. э. объединён Цинь Шихуаном.</p><p><b>Особенности:</b> императорская власть, конфуцианство, Великая Китайская стена, иероглифическая письменность.</p><p><b>Что открыли/создали:</b> бумагу, компас, шёлк, порох, иероглифы.</p>` },
+        { id: 14, cat: 'lit', title: 'А. С. Пушкин', desc: 'Краткая биография.', content: `<h4>📖 А. С. Пушкин (1799–1837)</h4><p><b>Годы жизни:</b> 1799–1837.</p><p><b>Где родился:</b> в Москве, в дворянской семье.</p><p><b>Учёба:</b> учился в Царскосельском лицее, где начал писать стихи.</p><p><b>Основные произведения:</b> «Евгений Онегин», «Капитанская дочка», «Дубровский», «Руслан и Людмила», «Борис Годунов».</p><p><b>Вклад:</b> основатель современного русского литературного языка, автор множества стихов, поэм, прозы и сказок.</p>` },
+        { id: 15, cat: 'lit', title: 'М. Ю. Лермонтов', desc: 'Краткая биография.', content: `<h4>📖 М. Ю. Лермонтов (1814–1841)</h4><p><b>Годы жизни:</b> 1814–1841.</p><p><b>Где родился:</b> в Москве, рано потерял мать, воспитывался бабушкой.</p><p><b>Учёба:</b> учился в Московском университете, затем в военной школе.</p><p><b>Основные произведения:</b> «Герой нашего времени», «Мцыри», «Бородино», «Демон», «Маскарад».</p><p><b>Вклад:</b> поэт и прозаик, продолжил традиции Пушкина, писал о свободе и одиночестве.</p>` },
+        { id: 16, cat: 'lit', title: 'Н. В. Гоголь', desc: 'Краткая биография.', content: `<h4>📖 Н. В. Гоголь (1809–1852)</h4><p><b>Годы жизни:</b> 1809–1852.</p><p><b>Где родился:</b> в Полтавской губернии, в семье помещика.</p><p><b>Учёба:</b> учился в Нежинской гимназии.</p><p><b>Основные произведения:</b> «Мёртвые души», «Ревизор», «Тарас Бульба», «Шинель», «Вечера на хуторе близ Диканьки».</p><p><b>Вклад:</b> писатель-сатирик, показал пороки общества, соединил реализм и фантастику.</p>` },
+        { id: 17, cat: 'lit', title: 'И. С. Тургенев', desc: 'Краткая биография.', content: `<h4>📖 И. С. Тургенев (1818–1883)</h4><p><b>Годы жизни:</b> 1818–1883.</p><p><b>Где родился:</b> в Орле, в богатой дворянской семье.</p><p><b>Учёба:</b> учился в Московском и Петербургском университетах, затем в Берлине.</p><p><b>Основные произведения:</b> «Муму», «Отцы и дети», «Записки охотника», «Ася», «Дворянское гнездо».</p><p><b>Вклад:</b> писатель-реалист, поднимал тему крепостного права и конфликта поколений.</p>` },
+        { id: 18, cat: 'lit', title: 'Л. Н. Толстой', desc: 'Краткая биография.', content: `<h4>📖 Л. Н. Толстой (1828–1910)</h4><p><b>Годы жизни:</b> 1828–1910.</p><p><b>Где родился:</b> в Ясной Поляне, в графской семье.</p><p><b>Учёба:</b> учился в Казанском университете, затем служил в армии.</p><p><b>Основные произведения:</b> «Война и мир», «Анна Каренина», «Детство», «Севастопольские рассказы», «Воскресение».</p><p><b>Вклад:</b> один из величайших писателей мира, мастер психологического романа и эпопеи.</p>` },
+        { id: 19, cat: 'lit', title: 'А. П. Чехов', desc: 'Краткая биография.', content: `<h4>📖 А. П. Чехов (1860–1904)</h4><p><b>Годы жизни:</b> 1860–1904.</p><p><b>Где родился:</b> в Таганроге, в семье купца.</p><p><b>Учёба:</b> учился на медицинском факультете Московского университета.</p><p><b>Основные произведения:</b> «Хамелеон», «Толстый и тонкий», «Вишнёвый сад», «Чайка», «Дядя Ваня».</p><p><b>Вклад:</b> писатель и драматург, мастер короткого рассказа, обличал пошлость и мещанство.</p>` },
+        { id: 20, cat: 'lit', title: 'Н. А. Некрасов', desc: 'Краткая биография.', content: `<h4>📖 Н. А. Некрасов (1821–1878)</h4><p><b>Годы жизни:</b> 1821–1878.</p><p><b>Где родился:</b> в Подольской губернии, в дворянской семье.</p><p><b>Учёба:</b> учился в Петербургском университете.</p><p><b>Основные произведения:</b> «Кому на Руси жить хорошо», «Мороз, Красный нос», «Русские женщины», «Коробейники».</p><p><b>Вклад:</b> поэт, писал о жизни крестьян, был редактором журнала «Современник».</p>` },
+        { id: 21, cat: 'lit', title: 'М. Е. Салтыков-Щедрин', desc: 'Краткая биография.', content: `<h4>📖 М. Е. Салтыков-Щедрин (1826–1889)</h4><p><b>Годы жизни:</b> 1826–1889.</p><p><b>Где родился:</b> в Тверской губернии, в дворянской семье.</p><p><b>Учёба:</b> учился в Царскосельском лицее.</p><p><b>Основные произведения:</b> «Сказки», «Господа Головлёвы», «История одного города».</p><p><b>Вклад:</b> писатель-сатирик, обличал бюрократию и крепостничество, мастер гротеска.</p>` },
         { id: 7, cat: 'math', title: 'Натуральные числа и действия с ними', desc: 'Сложение, вычитание, умножение и деление натуральных чисел.', content: `<h4>🔢 Натуральные числа</h4><p><b>Натуральные числа</b> — это числа, которые мы используем при счёте: 1, 2, 3, 4, 5 и так далее. Ноль не является натуральным числом.</p><h4>Действия:</h4><ul><li><b>Сложение:</b> 25 + 17 = 42</li><li><b>Вычитание:</b> 42 − 17 = 25</li><li><b>Умножение:</b> 12 × 4 = 48</li><li><b>Деление:</b> 48 ÷ 4 = 12</li></ul><p><b>Свойства:</b> переместительное (a + b = b + a), сочетательное (a + b) + c = a + (b + c).</p>` },
         { id: 8, cat: 'math', title: 'Уравнения', desc: 'Что такое уравнение, корень уравнения и как его решать.', content: `<h4>🧮 Уравнения</h4><p><b>Уравнение</b> — это равенство, в котором есть неизвестное число (обычно его обозначают буквой x, y или a).</p><p><b>Решить уравнение</b> — значит найти такое значение неизвестного, при котором равенство будет верным.</p><h4>Примеры:</h4><ul><li>x + 5 = 12 → x = 12 − 5 → <b>x = 7</b></li><li>x − 3 = 9 → x = 9 + 3 → <b>x = 12</b></li><li>4 × x = 20 → x = 20 ÷ 4 → <b>x = 5</b></li><li>x ÷ 2 = 6 → x = 6 × 2 → <b>x = 12</b></li></ul><p><b>Проверка:</b> подставь найденное число вместо x и посмотри, получится ли верное равенство.</p>` },
         { id: 9, cat: 'math', title: 'Объём (как найти объём)', desc: 'Формула объёма прямоугольного параллелепипеда и куба.', content: `<h4>📦 Объём</h4><p><b>Объём</b> показывает, сколько места занимает фигура в пространстве. Обозначается буквой <b>V</b>.</p><h4>Прямоугольный параллелепипед:</h4><p><b>V = a × b × c</b>, где a — длина, b — ширина, c — высота.</p><p><b>Пример:</b> a = 3 см, b = 4 см, c = 5 см → V = 3 × 4 × 5 = <b>60 см³</b>.</p><h4>Куб:</h4><p>У куба все рёбра равны, поэтому <b>V = a × a × a = a³</b>.</p><p><b>Пример:</b> a = 2 см → V = 2 × 2 × 2 = <b>8 см³</b>.</p><p><b>Единицы объёма:</b> см³, дм³, м³.</p>` },
@@ -419,72 +365,67 @@
     ];
 
     const quizzes = {
-        rus: {
-            title: 'Русский язык',
-            desc: 'Морфемы, приставки, пословицы',
-            questions: [
-                { q: 'Какое окончание в слове «лыжный»?', options: ['-ый', '-н-', '-лыж-'], correct: 0 },
-                { q: 'Перед глухими согласными в приставках пишется...', options: ['З', 'С', 'И З, и С'], correct: 1 },
-                { q: '«Семь раз отмерь, один раз отрежь» — это...', options: ['Поговорка', 'Пословица', 'Крылатое выражение'], correct: 1 },
-                { q: 'Приставка в слове «поспешный» — это...', options: ['по-', 'пос-', 'нет приставки'], correct: 0 },
-                { q: '«Остаться у разбитого корыта» — это...', options: ['Пословица', 'Поговорка', 'Крылатое выражение'], correct: 1 }
-            ]
-        },
-        hist: {
-            title: 'История',
-            desc: 'Персия, Ассирия, Индия',
-            questions: [
-                { q: 'Кто был царём Древней Персии?', options: ['Дарий I', 'Ашшурбанапал', 'Тиглатпаласар III'], correct: 0 },
-                { q: 'Как назывался персидский меч?', options: ['Акинак', 'Гладиус', 'Катана'], correct: 0 },
-                { q: 'В каком году пала Ниневия?', options: ['612 г. до н.э.', '745 г. до н.э.', '1350 г. до н.э.'], correct: 0 },
-                { q: 'Что изобрели древние индийцы?', options: ['Цифры и нуль', 'Бумагу', 'Компас'], correct: 0 },
-                { q: 'Где располагалась Древняя Персия?', options: ['От Инда до Эгейского моря', 'Вдоль Нила', 'В Италии'], correct: 0 }
-            ]
-        },
-        math: {
-            title: 'Математика (база)',
-            desc: 'Натуральные числа, уравнения, объём',
-            questions: [
-                { q: 'Является ли ноль натуральным числом?', options: ['Да', 'Нет', 'Иногда'], correct: 1 },
-                { q: 'Реши уравнение: x + 5 = 12', options: ['x = 7', 'x = 17', 'x = 5'], correct: 0 },
-                { q: 'Формула объёма куба:', options: ['V = a³', 'V = a × b', 'V = 2a'], correct: 0 },
-                { q: 'Чему равно 12 × 4?', options: ['48', '36', '44'], correct: 0 },
-                { q: 'Реши уравнение: 4 × x = 20', options: ['x = 5', 'x = 4', 'x = 16'], correct: 0 }
-            ]
-        },
-        fractions: {
-            title: 'Дроби',
-            desc: 'Обыкновенные дроби, числитель и знаменатель',
-            questions: [
-                { q: 'Что показывает знаменатель дроби?', options: ['Сколько частей взяли', 'На сколько частей разделили', 'Сумму'], correct: 1 },
-                { q: 'Какая дробь правильная?', options: ['7/4', '2/5', '9/3'], correct: 1 },
-                { q: 'Дробь 3/4 означает...', options: ['Разделили на 3 и взяли 4', 'Разделили на 4 и взяли 3', 'Разделили на 7'], correct: 1 },
-                { q: '2 1/3 — это...', options: ['Правильная дробь', 'Неправильная дробь', 'Смешанное число'], correct: 2 },
-                { q: '1/2 = ?', options: ['2/4', '2/2', '3/2'], correct: 0 }
-            ]
-        },
-        decimals: {
-            title: 'Десятичные дроби',
-            desc: 'Запись через запятую, разряды и действия',
-            questions: [
-                { q: 'Как записывается десятичная дробь?', options: ['Через запятую', 'Через черту', 'Через точку с запятой'], correct: 0 },
-                { q: '1-я цифра после запятой — это...', options: ['Сотые', 'Десятые', 'Тысячные'], correct: 1 },
-                { q: 'Сколько будет 1,2 + 3,45?', options: ['4,65', '3,57', '4,57'], correct: 0 },
-                { q: 'Чему равно 0,2 × 3?', options: ['0,6', '6', '0,5'], correct: 0 },
-                { q: '45,6 : 10 = ?', options: ['4,56', '456', '0,456'], correct: 0 }
-            ]
-        },
-        geometry: {
-            title: 'Геометрия в пространстве',
-            desc: 'Объёмные фигуры и их свойства',
-            questions: [
-                { q: 'Сколько граней у куба?', options: ['4', '6', '8'], correct: 1 },
-                { q: 'Формула объёма параллелепипеда:', options: ['V = a × b × c', 'V = a³', 'V = πR²'], correct: 0 },
-                { q: 'Какая фигура имеет 6 прямоугольных граней?', options: ['Куб', 'Прямоугольный параллелепипед', 'Пирамида'], correct: 1 },
-                { q: 'Формула объёма куба:', options: ['V = a³', 'V = a × b', 'V = 2a'], correct: 0 },
-                { q: 'Объёмные тела имеют...', options: ['Только длину', 'Длину, ширину и высоту', 'Только высоту'], correct: 1 }
-            ]
-        }
+        rus: { title: 'Русский язык', desc: 'Морфемы, приставки, пословицы', questions: [
+            { q: 'Какое окончание в слове «лыжный»?', options: ['-ый', '-н-', '-лыж-'], correct: 0 },
+            { q: 'Перед глухими согласными в приставках пишется...', options: ['З', 'С', 'И З, и С'], correct: 1 },
+            { q: '«Семь раз отмерь, один раз отрежь» — это...', options: ['Поговорка', 'Пословица', 'Крылатое выражение'], correct: 1 },
+            { q: 'Приставка в слове «поспешный» — это...', options: ['по-', 'пос-', 'нет приставки'], correct: 0 },
+            { q: '«Остаться у разбитого корыта» — это...', options: ['Пословица', 'Поговорка', 'Крылатое выражение'], correct: 1 }
+        ]},
+        hist: { title: 'История', desc: 'Персия, Ассирия, Индия, Китай', questions: [
+            { q: 'Кто был царём Древней Персии?', options: ['Дарий I', 'Ашшурбанапал', 'Тиглатпаласар III'], correct: 0 },
+            { q: 'Как назывался персидский меч?', options: ['Акинак', 'Гладиус', 'Катана'], correct: 0 },
+            { q: 'В каком году пала Ниневия?', options: ['612 г. до н.э.', '745 г. до н.э.', '1350 г. до н.э.'], correct: 0 },
+            { q: 'Что изобрели древние индийцы?', options: ['Цифры и нуль', 'Бумагу', 'Компас'], correct: 0 },
+            { q: 'Где располагалась Древняя Персия?', options: ['От Инда до Эгейского моря', 'Вдоль Нила', 'В Италии'], correct: 0 }
+        ]},
+        china: { title: 'Древний Китай', desc: 'Где находился, когда создался, открытия', questions: [
+            { q: 'В долинах каких рек находился Древний Китай?', options: ['Хуанхэ и Янцзы', 'Нил и Тигр', 'Инд и Ганг'], correct: 0 },
+            { q: 'Когда возникло государство Шан в Китае?', options: ['ок. 1700 г. до н.э.', 'ок. 500 г. до н.э.', 'ок. 3000 г. до н.э.'], correct: 0 },
+            { q: 'Кто объединил Китай в 221 г. до н.э.?', options: ['Цинь Шихуан', 'Конфуций', 'Дарий I'], correct: 0 },
+            { q: 'Что изобрели в Древнем Китае?', options: ['Бумагу и компас', 'Шахматы', 'Клинопись'], correct: 0 },
+            { q: 'Какая стена была построена в Китае?', options: ['Великая Китайская стена', 'Берлинская стена', 'Стена плача'], correct: 0 }
+        ]},
+        lit: { title: 'Литература', desc: 'Биографии русских классиков (10 вопросов)', questions: [
+            { q: 'Кто автор «Евгения Онегина»?', options: ['А. С. Пушкин', 'М. Ю. Лермонтов', 'Н. В. Гоголь'], correct: 0 },
+            { q: 'Кто автор «Героя нашего времени»?', options: ['М. Ю. Лермонтов', 'А. С. Пушкин', 'А. П. Чехов'], correct: 0 },
+            { q: 'Кто автор «Мёртвых душ»?', options: ['Н. В. Гоголь', 'И. С. Тургенев', 'Л. Н. Толстой'], correct: 0 },
+            { q: 'Кто автор «Муму»?', options: ['И. С. Тургенев', 'Н. В. Гоголь', 'Ф. М. Достоевский'], correct: 0 },
+            { q: 'Кто автор «Войны и мира»?', options: ['Л. Н. Толстой', 'А. П. Чехов', 'М. Ю. Лермонтов'], correct: 0 },
+            { q: 'Кто автор «Толстого и тонкого»?', options: ['А. П. Чехов', 'Л. Н. Толстой', 'И. С. Тургенев'], correct: 0 },
+            { q: 'Кто написал «Кому на Руси жить хорошо»?', options: ['Н. А. Некрасов', 'А. С. Пушкин', 'М. Е. Салтыков-Щедрин'], correct: 0 },
+            { q: 'Кто автор «Сказок» (сатирических)?', options: ['М. Е. Салтыков-Щедрин', 'Н. В. Гоголь', 'А. П. Чехов'], correct: 0 },
+            { q: 'В каком произведении есть Герасим?', options: ['«Муму»', '«Капитанская дочка»', '«Ревизор»'], correct: 0 },
+            { q: 'Кто учился в Царскосельском лицее?', options: ['А. С. Пушкин', 'М. Ю. Лермонтов', 'Н. В. Гоголь'], correct: 0 }
+        ]},
+        math: { title: 'Математика (база)', desc: 'Натуральные числа, уравнения, объём', questions: [
+            { q: 'Является ли ноль натуральным числом?', options: ['Да', 'Нет', 'Иногда'], correct: 1 },
+            { q: 'Реши уравнение: x + 5 = 12', options: ['x = 7', 'x = 17', 'x = 5'], correct: 0 },
+            { q: 'Формула объёма куба:', options: ['V = a³', 'V = a × b', 'V = 2a'], correct: 0 },
+            { q: 'Чему равно 12 × 4?', options: ['48', '36', '44'], correct: 0 },
+            { q: 'Реши уравнение: 4 × x = 20', options: ['x = 5', 'x = 4', 'x = 16'], correct: 0 }
+        ]},
+        fractions: { title: 'Дроби', desc: 'Обыкновенные дроби, числитель и знаменатель', questions: [
+            { q: 'Что показывает знаменатель дроби?', options: ['Сколько частей взяли', 'На сколько частей разделили', 'Сумму'], correct: 1 },
+            { q: 'Какая дробь правильная?', options: ['7/4', '2/5', '9/3'], correct: 1 },
+            { q: 'Дробь 3/4 означает...', options: ['Разделили на 3 и взяли 4', 'Разделили на 4 и взяли 3', 'Разделили на 7'], correct: 1 },
+            { q: '2 1/3 — это...', options: ['Правильная дробь', 'Неправильная дробь', 'Смешанное число'], correct: 2 },
+            { q: '1/2 = ?', options: ['2/4', '2/2', '3/2'], correct: 0 }
+        ]},
+        decimals: { title: 'Десятичные дроби', desc: 'Запись через запятую, разряды и действия', questions: [
+            { q: 'Как записывается десятичная дробь?', options: ['Через запятую', 'Через черту', 'Через точку с запятой'], correct: 0 },
+            { q: '1-я цифра после запятой — это...', options: ['Сотые', 'Десятые', 'Тысячные'], correct: 1 },
+            { q: 'Сколько будет 1,2 + 3,45?', options: ['4,65', '3,57', '4,57'], correct: 0 },
+            { q: 'Чему равно 0,2 × 3?', options: ['0,6', '6', '0,5'], correct: 0 },
+            { q: '45,6 : 10 = ?', options: ['4,56', '456', '0,456'], correct: 0 }
+        ]},
+        geometry: { title: 'Геометрия в пространстве', desc: 'Объёмные фигуры и их свойства', questions: [
+            { q: 'Сколько граней у куба?', options: ['4', '6', '8'], correct: 1 },
+            { q: 'Формула объёма параллелепипеда:', options: ['V = a × b × c', 'V = a³', 'V = πR²'], correct: 0 },
+            { q: 'Какая фигура имеет 6 прямоугольных граней?', options: ['Куб', 'Прямоугольный параллелепипед', 'Пирамида'], correct: 1 },
+            { q: 'Формула объёма куба:', options: ['V = a³', 'V = a × b', 'V = 2a'], correct: 0 },
+            { q: 'Объёмные тела имеют...', options: ['Только длину', 'Длину, ширину и высоту', 'Только высоту'], correct: 1 }
+        ]}
     };
 
     let users = {};
@@ -494,8 +435,9 @@
     try {
         const savedUsers = localStorage.getItem('gempr_users');
         if (savedUsers) users = JSON.parse(savedUsers);
-        localStorage.removeItem('gempr_current');
-        currentUser = null;
+        const savedCurrent = localStorage.getItem('gempr_current');
+        if (savedCurrent && users[savedCurrent]) currentUser = savedCurrent;
+        else currentUser = null;
     } catch (e) {}
 
     function save() {
@@ -506,9 +448,7 @@
     }
 
     function ensureUser(nick) {
-        if (!users[nick]) {
-            users[nick] = { unlocked: [], messages: [], password: null };
-        }
+        if (!users[nick]) users[nick] = { unlocked: [], messages: [], password: null };
         if (!users[nick].messages) users[nick].messages = [];
     }
 
@@ -523,34 +463,9 @@
         document.getElementById('lockedOverlay').classList.toggle('active', locked);
     }
 
-    function applyTheme(theme) {
-        const btn = document.getElementById('themeBtn');
-        if (theme === 'light') {
-            document.body.classList.add('light');
-            if (btn) btn.textContent = '☀️';
-        } else {
-            document.body.classList.remove('light');
-            if (btn) btn.textContent = '🌙';
-        }
-    }
+    function showCustomAlert(text) { document.getElementById('customAlertText').textContent = text; document.getElementById('customAlert').classList.add('active'); }
+    function closeCustomAlert() { document.getElementById('customAlert').classList.remove('active'); }
 
-    function toggleTheme() {
-        const isLight = document.body.classList.contains('light');
-        const next = isLight ? 'dark' : 'light';
-        localStorage.setItem('gempr_theme', next);
-        applyTheme(next);
-    }
-
-    function showCustomAlert(text) {
-        document.getElementById('customAlertText').textContent = text;
-        document.getElementById('customAlert').classList.add('active');
-    }
-
-    function closeCustomAlert() {
-        document.getElementById('customAlert').classList.remove('active');
-    }
-
-    // --- МУЗЫКА (ползунок сворачивается при 2-м клике всегда) ---
     const bgMusic = document.getElementById('bgMusic');
     const musicToggle = document.getElementById('musicToggle');
     const musicSliderWrap = document.getElementById('musicSliderWrap');
@@ -559,40 +474,19 @@
 
     function toggleMusic() {
         if (!bgMusic) return;
-
         if (sliderOpen) {
-            sliderOpen = false;
-            musicSliderWrap.style.display = 'none';
-            if (musicPlaying) {
-                bgMusic.pause();
-                musicPlaying = false;
-            }
-            musicToggle.textContent = '🔊';
-            return;
+            sliderOpen = false; musicSliderWrap.style.display = 'none';
+            if (musicPlaying) { bgMusic.pause(); musicPlaying = false; }
+            musicToggle.textContent = '🔊'; return;
         }
-
-        sliderOpen = true;
-        musicSliderWrap.style.display = 'flex';
+        sliderOpen = true; musicSliderWrap.style.display = 'flex';
         bgMusic.volume = document.getElementById('musicVolume').value;
         const p = bgMusic.play();
         if (p && p.catch) {
-            p.then(() => {
-                musicPlaying = true;
-                musicToggle.textContent = '⏸';
-            }).catch(() => {
-                musicPlaying = false;
-                musicToggle.textContent = '🔊';
-                showCustomAlert('Не удалось включить музыку. Проверь, что файл music.mp3 лежит рядом с index.html');
-            });
-        } else {
-            musicPlaying = true;
-            musicToggle.textContent = '⏸';
-        }
+            p.then(() => { musicPlaying = true; musicToggle.textContent = '⏸'; }).catch(() => { musicPlaying = false; musicToggle.textContent = '🔊'; showCustomAlert('Не удалось включить музыку. Проверь, что файл music.mp3 лежит рядом с index.html'); });
+        } else { musicPlaying = true; musicToggle.textContent = '⏸'; }
     }
-
-    function setMusicVolume(val) {
-        if (bgMusic) bgMusic.volume = val;
-    }
+    function setMusicVolume(val) { if (bgMusic) bgMusic.volume = val; }
 
     function loginFromLock() {
         const nick = document.getElementById('lockLoginInput').value.trim().toLowerCase();
@@ -601,16 +495,9 @@
         if (!pass) return showCustomAlert('Введи пароль!');
         if (!users[nick]) return showCustomAlert('Аккаунт не найден.');
         if (users[nick].password !== pass) return showCustomAlert('Неверный пароль!');
-        currentUser = nick;
-        save();
-        updateLockState();
-        renderUserBadge();
-        renderProjects();
-        renderCabinet();
-        renderMessages();
+        currentUser = nick; save(); updateLockState(); renderUserBadge(); renderProjects(); renderCabinet(); renderMessages();
         showCustomAlert('Добро пожаловать, ' + nick + '!');
     }
-
     function login() {
         const nick = document.getElementById('loginInput').value.trim().toLowerCase();
         const pass = document.getElementById('passwordInput').value;
@@ -618,60 +505,25 @@
         if (!pass) return showCustomAlert('Введи пароль!');
         if (!users[nick]) return showCustomAlert('Аккаунт не найден.');
         if (users[nick].password !== pass) return showCustomAlert('Неверный пароль!');
-        currentUser = nick;
-        save();
-        updateLockState();
-        renderUserBadge();
-        renderProjects();
-        renderCabinet();
-        renderMessages();
+        currentUser = nick; save(); updateLockState(); renderUserBadge(); renderProjects(); renderCabinet(); renderMessages();
         showCustomAlert('Добро пожаловать, ' + nick + '!');
     }
+    function logout() { currentUser = null; save(); updateLockState(); renderUserBadge(); renderProjects(); renderCabinet(); renderMessages(); showCustomAlert('Ты вышел из аккаунта.'); }
 
-    function logout() {
-        currentUser = null;
-        save();
-        updateLockState();
-        renderUserBadge();
-        renderProjects();
-        renderCabinet();
-        renderMessages();
-        showCustomAlert('Ты вышел из аккаунта.');
-    }
-
-    function openRegisterModal() {
-        document.getElementById('regNick').value = '';
-        document.getElementById('regPassword').value = '';
-        document.getElementById('regPassword2').value = '';
-        document.getElementById('registerModal').classList.add('active');
-    }
-
-    function closeRegisterModal() {
-        document.getElementById('registerModal').classList.remove('active');
-    }
+    function openRegisterModal() { document.getElementById('regNick').value = ''; document.getElementById('regPassword').value = ''; document.getElementById('regPassword2').value = ''; document.getElementById('registerModal').classList.add('active'); }
+    function closeRegisterModal() { document.getElementById('registerModal').classList.remove('active'); }
 
     function submitRegister() {
         const nick = document.getElementById('regNick').value.trim().toLowerCase();
         const pass = document.getElementById('regPassword').value;
         const pass2 = document.getElementById('regPassword2').value;
-
         if (!nick) return showCustomAlert('Введи логин!');
         if (nick.length < 3) return showCustomAlert('Логин должен быть хотя бы 3 символа!');
         if (!pass) return showCustomAlert('Введи пароль!');
         if (pass.length < 3) return showCustomAlert('Пароль должен быть хотя бы 3 символа!');
         if (pass !== pass2) return showCustomAlert('Пароли не совпадают!');
         if (users[nick]) return showCustomAlert('Такой логин уже занят.');
-
-        ensureUser(nick);
-        users[nick].password = pass;
-        currentUser = nick;
-        save();
-        closeRegisterModal();
-        updateLockState();
-        renderUserBadge();
-        renderProjects();
-        renderCabinet();
-        renderMessages();
+        ensureUser(nick); users[nick].password = pass; currentUser = nick; save(); closeRegisterModal(); updateLockState(); renderUserBadge(); renderProjects(); renderCabinet(); renderMessages();
         showCustomAlert('Аккаунт ' + nick + ' создан! Ты вошёл.');
     }
 
@@ -679,93 +531,45 @@
         const badge = document.getElementById('userBadge');
         if (!currentUser) { badge.style.display = 'none'; return; }
         badge.style.display = 'inline-flex';
-        if (currentUser === MODERATOR_NICK) {
-            badge.className = 'user-badge moderator';
-            badge.textContent = '🛡️ МОДЕРАТОР';
-        } else {
-            badge.className = 'user-badge';
-            badge.textContent = '👤 ' + currentUser;
-        }
+        if (currentUser === MODERATOR_NICK) { badge.className = 'user-badge moderator'; badge.textContent = '🛡️ МОДЕРАТОР'; }
+        else { badge.className = 'user-badge'; badge.textContent = '👤 ' + currentUser; }
     }
-
-    function isUnlocked(id) {
-        if (!currentUser) return false;
-        return users[currentUser].unlocked.includes(id);
-    }
-
+    function isUnlocked(id) { if (!currentUser) return false; return users[currentUser].unlocked.includes(id); }
     function catLabel(cat) {
         if (cat === 'rus') return 'Русский язык';
         if (cat === 'hist') return 'История';
+        if (cat === 'lit') return 'Литература';
         return 'Математика';
     }
 
     function renderProjects() {
-        const grid = document.getElementById('grid');
-        grid.innerHTML = '';
+        const grid = document.getElementById('grid'); grid.innerHTML = '';
         projects.forEach(p => {
             const unlocked = isUnlocked(p.id);
-            const card = document.createElement('div');
-            card.className = 'card';
-            card.dataset.cat = p.cat;
-            card.innerHTML = `
-                <span class="tag ${p.cat}">${catLabel(p.cat)}</span>
-                <h3>${p.title}</h3>
-                <p>${p.desc}</p>
-                <div class="price-row">
-                    <span class="price">${unlocked ? '✅ Открыт' : 'Бесплатно'}</span>
-                    <button class="action-btn ${unlocked ? 'unlocked' : ''}" onclick="${unlocked ? `openProject(${p.id})` : `activateProject(${p.id})`}">
-                        ${unlocked ? 'Открыть' : 'Открыть'}
-                    </button>
-                </div>
-            `;
+            const card = document.createElement('div'); card.className = 'card'; card.dataset.cat = p.cat;
+            card.innerHTML = `<span class="tag ${p.cat}">${catLabel(p.cat)}</span><h3>${p.title}</h3><p>${p.desc}</p><div class="price-row"><span class="price">${unlocked ? '✅ Открыт' : 'Бесплатно'}</span><button class="action-btn ${unlocked ? 'unlocked' : ''}" onclick="${unlocked ? `openProject(${p.id})` : `activateProject(${p.id})`}">${unlocked ? 'Открыть' : 'Открыть'}</button></div>`;
             grid.appendChild(card);
         });
     }
-
-    function activateProject(id) {
-        if (!currentUser) return showCustomAlert('Сначала войди!');
-        users[currentUser].unlocked.push(id);
-        save();
-        renderProjects();
-        renderCabinet();
-        openProject(id);
-    }
-
-    function openProject(id) {
-        const p = projects.find(x => x.id === id);
-        if (!p) return;
-        document.getElementById('modalTitle').textContent = p.title;
-        document.getElementById('modalBody').innerHTML = p.content;
-        document.getElementById('projectModal').classList.add('active');
-    }
-
-    function closeProjectModal() {
-        document.getElementById('projectModal').classList.remove('active');
-    }
+    function activateProject(id) { if (!currentUser) return showCustomAlert('Сначала войди!'); users[currentUser].unlocked.push(id); save(); renderProjects(); renderCabinet(); openProject(id); }
+    function openProject(id) { const p = projects.find(x => x.id === id); if (!p) return; document.getElementById('modalTitle').textContent = p.title; document.getElementById('modalBody').innerHTML = p.content; document.getElementById('projectModal').classList.add('active'); }
+    function closeProjectModal() { document.getElementById('projectModal').classList.remove('active'); }
 
     function showTab(tab, event) {
-        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-        event.target.classList.add('active');
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active')); event.target.classList.add('active');
         document.getElementById('tab-projects').style.display = tab === 'projects' ? 'block' : 'none';
         document.getElementById('tab-messages').classList.toggle('active', tab === 'messages');
         document.getElementById('tab-cabinet').classList.toggle('active', tab === 'cabinet');
         document.getElementById('tab-tasks').classList.toggle('active', tab === 'tasks');
-        if (tab === 'messages') renderMessages();
-        if (tab === 'cabinet') renderCabinet();
-        if (tab === 'tasks') renderQuizTopics();
+        if (tab === 'messages') renderMessages(); if (tab === 'cabinet') renderCabinet(); if (tab === 'tasks') renderQuizTopics();
     }
 
     function renderMessages() {
-        const list = document.getElementById('msgList');
-        list.innerHTML = '';
+        const list = document.getElementById('msgList'); list.innerHTML = '';
         if (!currentUser) { list.innerHTML = '<li>Войди, чтобы видеть сообщения.</li>'; return; }
         const msgs = users[currentUser].messages || [];
         if (msgs.length === 0) { list.innerHTML = '<li>Сообщений пока нет.</li>'; return; }
-        msgs.forEach(m => {
-            const li = document.createElement('li');
-            li.innerHTML = `<span><b>${m.from}</b> → <b>${m.to}</b>: ${m.text}</span>`;
-            list.appendChild(li);
-        });
+        msgs.forEach(m => { const li = document.createElement('li'); li.innerHTML = `<span><b>${m.from}</b> → <b>${m.to}</b>: ${m.text}</span>`; list.appendChild(li); });
     }
 
     function sendMessage() {
@@ -776,127 +580,74 @@
         if (to === currentUser) return showCustomAlert('Себе нельзя!');
         if (!users[to]) return showCustomAlert('Такого аккаунта нет!');
         if (!text) return showCustomAlert('Введи текст сообщения!');
-        users[to].messages = users[to].messages || [];
-        users[to].messages.push({ from: currentUser, to, text });
-        users[currentUser].messages = users[currentUser].messages || [];
-        users[currentUser].messages.push({ from: currentUser, to, text });
-        save();
-        document.getElementById('msgRecipient').value = '';
-        document.getElementById('msgText').value = '';
-        renderMessages();
-        showCustomAlert('Сообщение отправлено!');
+        users[to].messages = users[to].messages || []; users[to].messages.push({ from: currentUser, to, text });
+        users[currentUser].messages = users[currentUser].messages || []; users[currentUser].messages.push({ from: currentUser, to, text });
+        save(); document.getElementById('msgRecipient').value = ''; document.getElementById('msgText').value = ''; renderMessages(); showCustomAlert('Сообщение отправлено!');
     }
 
     function renderCabinet() {
-        const info = document.getElementById('cabinetInfo');
-        const list = document.getElementById('cabinetProjects');
-        const logoutBtn = document.getElementById('logoutBtn');
-        list.innerHTML = '';
-        if (!currentUser) {
-            info.textContent = 'Войди, чтобы увидеть свои проекты и сообщения.';
-            logoutBtn.style.display = 'none';
-            return;
-        }
-        logoutBtn.style.display = 'block';
-        const u = users[currentUser];
+        const info = document.getElementById('cabinetInfo'); const list = document.getElementById('cabinetProjects'); const logoutBtn = document.getElementById('logoutBtn'); list.innerHTML = '';
+        if (!currentUser) { info.textContent = 'Войди, чтобы увидеть свои проекты и сообщения.'; logoutBtn.style.display = 'none'; return; }
+        logoutBtn.style.display = 'block'; const u = users[currentUser];
         info.innerHTML = `Ник: <b>${currentUser}</b> ${currentUser === MODERATOR_NICK ? '🛡️ МОДЕРАТОР' : ''}<br>Открыто проектов: ${u.unlocked.length}`;
-        u.unlocked.forEach(id => {
-            const p = projects.find(x => x.id === id);
-            if (p) {
-                const li = document.createElement('li');
-                li.innerHTML = `<span>📄 ${p.title}</span> <button onclick="openProject(${p.id})" style="background:var(--accent2);border:none;padding:6px 10px;border-radius:8px;cursor:pointer;font-weight:600;">Открыть</button>`;
-                list.appendChild(li);
-            }
-        });
-        (u.messages || []).forEach(m => {
-            const li = document.createElement('li');
-            li.innerHTML = `<span>💬 <b>${m.from}</b> → <b>${m.to}</b>: ${m.text}</span>`;
-            list.appendChild(li);
-        });
+        u.unlocked.forEach(id => { const p = projects.find(x => x.id === id); if (p) { const li = document.createElement('li'); li.innerHTML = `<span>📄 ${p.title}</span> <button onclick="openProject(${p.id})" style="background:var(--accent2);border:none;padding:6px 10px;border-radius:8px;cursor:pointer;font-weight:600;">Открыть</button>`; list.appendChild(li); } });
+        (u.messages || []).forEach(m => { const li = document.createElement('li'); li.innerHTML = `<span>💬 <b>${m.from}</b> → <b>${m.to}</b>: ${m.text}</span>`; list.appendChild(li); });
     }
 
-    function filter(cat, event) {
-        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-        event.target.classList.add('active');
-        document.querySelectorAll('.card').forEach(card => {
-            card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'flex' : 'none';
-        });
-    }
+    function filter(cat, event) { document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active')); event.target.classList.add('active'); document.querySelectorAll('.card').forEach(card => { card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'flex' : 'none'; }); }
 
     function renderQuizTopics() {
-        activeQuiz = null;
-        const wrap = document.getElementById('quizWrap');
+        activeQuiz = null; const wrap = document.getElementById('quizWrap');
         wrap.innerHTML = `<h2>📝 Выбери тему для опроса</h2><div class="quiz-topic-grid" id="topicGrid"></div>`;
         const grid = document.getElementById('topicGrid');
-        Object.keys(quizzes).forEach(key => {
-            const qz = quizzes[key];
-            const card = document.createElement('div');
-            card.className = 'quiz-topic-card';
-            card.innerHTML = `<h3>${qz.title}</h3><p>${qz.desc}</p><p style="color:var(--accent2);font-weight:600;">Начать опрос →</p>`;
-            card.onclick = () => startQuiz(key);
-            grid.appendChild(card);
-        });
+        Object.keys(quizzes).forEach(key => { const qz = quizzes[key]; const card = document.createElement('div'); card.className = 'quiz-topic-card'; card.innerHTML = `<h3>${qz.title}</h3><p>${qz.desc}</p><p style="color:var(--accent2);font-weight:600;">Начать опрос →</p>`; card.onclick = () => startQuiz(key); grid.appendChild(card); });
     }
 
     function startQuiz(key) {
         activeQuiz = { key, answers: new Array(quizzes[key].questions.length).fill(-1) };
-        const qz = quizzes[key];
-        const wrap = document.getElementById('quizWrap');
+        const qz = quizzes[key]; const wrap = document.getElementById('quizWrap');
         wrap.innerHTML = `<h2>📝 ${qz.title}</h2><div id="quizQuestions"></div><div class="quiz-actions"><button class="btn-main" onclick="checkQuiz()">Проверить</button><button class="btn-back" onclick="renderQuizTopics()">Назад к темам</button></div>`;
         const qDiv = document.getElementById('quizQuestions');
-        qz.questions.forEach((item, idx) => {
-            const box = document.createElement('div');
-            box.className = 'quiz-question';
-            box.innerHTML = `<p class="qtext">${idx + 1}. ${item.q}</p><div class="quiz-options">` +
-                item.options.map((opt, i) => `<label class="quiz-option"><input type="radio" name="q${idx}" value="${i}" onchange="activeQuiz.answers[${idx}] = ${i}"><span>${opt}</span></label>`).join('') +
-                `</div>`;
-            qDiv.appendChild(box);
-        });
+        qz.questions.forEach((item, idx) => { const box = document.createElement('div'); box.className = 'quiz-question'; box.innerHTML = `<p class="qtext">${idx + 1}. ${item.q}</p><div class="quiz-options">` + item.options.map((opt, i) => `<label class="quiz-option"><input type="radio" name="q${idx}" value="${i}" onchange="activeQuiz.answers[${idx}] = ${i}"><span>${opt}</span></label>`).join('') + `</div>`; qDiv.appendChild(box); });
     }
 
     function checkQuiz() {
-        if (!activeQuiz) return;
-        const qz = quizzes[activeQuiz.key];
-        let correct = 0;
-        const mistakes = [];
-        qz.questions.forEach((item, idx) => {
-            const ans = activeQuiz.answers[idx];
-            if (ans === item.correct) {
-                correct++;
-            } else {
-                mistakes.push({
-                    q: item.q,
-                    chosen: ans >= 0 ? item.options[ans] : 'Нет ответа',
-                    right: item.options[item.correct]
-                });
-            }
-        });
+        if (!activeQuiz) return; const qz = quizzes[activeQuiz.key]; let correct = 0; const mistakes = [];
+        qz.questions.forEach((item, idx) => { const ans = activeQuiz.answers[idx]; if (ans === item.correct) correct++; else mistakes.push({ q: item.q, chosen: ans >= 0 ? item.options[ans] : 'Нет ответа', right: item.options[item.correct] }); });
         let grade = 2;
-        if (correct === qz.questions.length) grade = 5;
-        else if (correct >= qz.questions.length - 1) grade = 4;
-        else if (correct >= 2) grade = 3;
-
+        const total = qz.questions.length;
+        if (correct === total) grade = 5;
+        else if (correct >= total - 1) grade = 4;
+        else if (correct >= Math.ceil(total / 2)) grade = 3;
         const wrap = document.getElementById('quizWrap');
-        let mistakesHtml = '';
-        if (mistakes.length) {
-            mistakesHtml = `<h3>Ошибки:</h3>` + mistakes.map(m => `<div class="quiz-mistake"><b>Вопрос:</b> ${m.q}<br><b>Твой ответ:</b> ${m.chosen}<br><b>Правильно:</b> ${m.right}</div>`).join('');
-        } else {
-            mistakesHtml = `<p style="color:#3ddc97;font-weight:600;">Ошибок нет! Всё верно! 🎉</p>`;
+        let mistakesHtml = mistakes.length ? `<h3>Ошибки:</h3>` + mistakes.map(m => `<div class="quiz-mistake"><b>Вопрос:</b> ${m.q}<br><b>Твой ответ:</b> ${m.chosen}<br><b>Правильно:</b> ${m.right}</div>`).join('') : `<p style="color:#3ddc97;font-weight:600;">Ошибок нет! Всё верно! 🎉</p>`;
+        wrap.innerHTML = `<h2>📝 Результат: ${qz.title}</h2><div class="quiz-result"><p>Правильных ответов: <b>${correct}</b> из <b>${total}</b></p><div class="quiz-grade g${grade}">Оценка: ${grade}</div>${mistakesHtml}</div><div class="quiz-actions"><button class="btn-main" onclick="renderQuizTopics()">К выбору темы</button><button class="btn-back" onclick="startQuiz('${activeQuiz.key}')">Пройти ещё раз</button></div>`;
+    }
+
+    document.addEventListener('click', (e) => {
+        const ripple = document.createElement('div');
+        ripple.className = 'ripple';
+        ripple.style.left = e.clientX + 'px';
+        ripple.style.top = e.clientY + 'px';
+        document.body.appendChild(ripple);
+        setTimeout(() => ripple.remove(), 600);
+
+        for (let i = 0; i < 6; i++) {
+            const p = document.createElement('div');
+            p.className = 'click-particle';
+            const angle = Math.random() * Math.PI * 2;
+            const dist = 30 + Math.random() * 40;
+            p.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+            p.style.setProperty('--dy', Math.sin(angle) * dist + 'px');
+            p.style.left = e.clientX + 'px';
+            p.style.top = e.clientY + 'px';
+            p.style.background = i % 2 === 0 ? '#7c5cff' : '#00d4aa';
+            document.body.appendChild(p);
+            setTimeout(() => p.remove(), 700);
         }
-        wrap.innerHTML = `<h2>📝 Результат: ${qz.title}</h2><div class="quiz-result"><p>Правильных ответов: <b>${correct}</b> из <b>${qz.questions.length}</b></p><div class="quiz-grade g${grade}">Оценка: ${grade}</div>${mistakesHtml}</div><div class="quiz-actions"><button class="btn-main" onclick="renderQuizTopics()">К выбору темы</button><button class="btn-back" onclick="startQuiz('${activeQuiz.key}')">Пройти ещё раз</button></div>`;
-    }
+    });
 
-    if ((localStorage.getItem('gempr_theme') || 'dark') === 'light') {
-        document.body.classList.add('light');
-        document.getElementById('themeBtn').textContent = '☀️';
-    }
-
-    updateLockState();
-    renderUserBadge();
-    renderProjects();
-    renderCabinet();
-    renderMessages();
+    updateLockState(); renderUserBadge(); renderProjects(); renderCabinet(); renderMessages();
 </script>
-
 </body>
 </html>
